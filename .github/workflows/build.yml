@@ -1,0 +1,58 @@
+name: Build WheresMyBlockIs.levipack
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+
+      - name: Install Android NDK and build tools
+        run: |
+          sdkmanager "platforms;android-28" "ndk;28.2.13676358"
+          sudo apt-get update
+          sudo apt-get install -y ninja-build
+
+      - name: Build Android package
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          NDK="$SDK_ROOT/ndk/28.2.13676358"
+          cmake -S . -B build-arm64-v8a -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-28 \
+            -DANDROID_STL=c++_shared
+          cmake --build build-arm64-v8a --target levi_package
+
+      - name: Name the file WheresMyBlockIs.levipack
+        run: |
+          cp build-arm64-v8a/*.levipack WheresMyBlockIs.levipack
+          ls -la WheresMyBlockIs.levipack
+          unzip -l WheresMyBlockIs.levipack
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WheresMyBlockIs
+          path: WheresMyBlockIs.levipack
+
+      - name: Publish release (only when you push a tag like v1.0.0)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: WheresMyBlockIs.levipack
