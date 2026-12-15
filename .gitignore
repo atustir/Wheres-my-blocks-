@@ -1,0 +1,7 @@
+build/
+build-*/
+dist/
+.vscode/
+.idea/
+*.so
+*.levipack
