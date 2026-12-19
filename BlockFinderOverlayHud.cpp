@@ -2,6 +2,7 @@
 
 #include <atomic>
 #include <mutex>
+#include <string_view>
 #include <vector>
 
 #include <pl/ModMenu.hpp>
@@ -58,6 +59,9 @@ bool enableOverlay(const std::string& modId) {
                       .description("Outline on every loaded block matching the selected block ID.")
                       .defaultEnabled(true)
                       .hideInHudEditor()
+                      .onToggle([](std::string_view, bool) {})
+                      .onConfigChanged([](auto&&, auto&&, auto&&) {})
+                      .onKeybind([](auto&&...) {})
                       .registerModule();
   if (ok) pl::modmenu::setModuleEnabled(kModuleId, true);
   gEnabled = ok;

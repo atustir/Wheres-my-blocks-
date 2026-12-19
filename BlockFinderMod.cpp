@@ -34,7 +34,7 @@ bool BlockFinderMod::load() {
 bool BlockFinderMod::enable() {
   stopWorker();
   stop_ = false;
-  diag("enable (target game 1.26.70.3, mod v1.1.0)");
+  diag("enable (target game 1.26.70.3, mod v1.1.1)");
   setScannerActive(true);
   diag(enableOverlay(self_.getId()) ? "overlay module registered" : "overlay module registration FAILED");
   setOverlayCameraProvider(&overlayCamera);

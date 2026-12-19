@@ -10,7 +10,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(MOD_ID "wheres_my_block_is" CACHE STRING "LeviLauncher mod package directory name")
 set(MOD_NAME "Where's my block is?" CACHE STRING "LeviLauncher mod display name")
 set(MOD_AUTHOR "starstruck" CACHE STRING "LeviLauncher mod author")
-set(MOD_VERSION "1.1.0" CACHE STRING "LeviLauncher mod version")
+set(MOD_VERSION "1.1.1" CACHE STRING "LeviLauncher mod version")
 set(MOD_LIBRARY_NAME "WheresMyBlockIs" CACHE STRING "Native library name without lib prefix or .so suffix")
 set(MOD_MINECRAFT_VERSIONS "[\"1.26.*\"]" CACHE STRING "Raw JSON array for manifest minecraft_versions")
 set(MOD_ICON "" CACHE STRING "Optional package-relative icon path, such as icon.png")
@@ -34,7 +34,7 @@ include(FetchContent)
 FetchContent_Declare(
 preloader_android
 GIT_REPOSITORY https://github.com/LiteLDev/preloader-android.git
-GIT_TAG 0.2.3
+GIT_TAG main
 SOURCE_SUBDIR cmake/preloader-sdk
 )
 FetchContent_Declare(
